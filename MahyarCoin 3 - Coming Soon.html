@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070e" />
   <title>MahyarCoin 3 • Coming Soon</title>
 
   <!-- Telegram WebApp SDK -->
@@ -11,10 +12,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Vazirmatn (Persian) & Space Grotesk (English) -->
+  <!-- Google Fonts: Vazirmatn (Persian) & Space Grotesk (English Display) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Vazirmatn:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -31,11 +32,10 @@
 
   <style>
     :root {
-      --bg-obsidian: #04060c;
+      --bg-navy: #05070e;
       --gold-primary: #d4af37;
       --gold-light: #f6e29c;
       --cyan-accent: #38bdf8;
-      --indigo-deep: #1e1b4b;
     }
 
     * {
@@ -50,99 +50,104 @@
       width: 100%;
       height: 100dvh;
       overflow: hidden;
-      background-color: var(--bg-obsidian);
+      background-color: var(--bg-navy);
       color: #f8fafc;
       font-family: 'Vazirmatn', sans-serif;
       user-select: none;
       -webkit-user-select: none;
       touch-action: manipulation;
+      overscroll-behavior: none;
     }
 
-    /* Ambient Drifting Liquid Orbs */
+    /* Ambient Animated Light Orbs */
     .orb {
       position: absolute;
       border-radius: 9999px;
-      filter: blur(85px);
-      opacity: 0.42;
+      filter: blur(88px);
+      -webkit-filter: blur(88px);
+      opacity: 0.44;
       pointer-events: none;
       will-change: transform;
     }
 
     .orb-gold {
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.55) 0%, rgba(212, 175, 55, 0) 70%);
+      width: 290px;
+      height: 290px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.58) 0%, rgba(212, 175, 55, 0) 70%);
       top: -8%;
       right: -12%;
-      animation: driftGold 16s ease-in-out infinite alternate;
+      animation: driftGold 15s ease-in-out infinite alternate;
     }
 
     .orb-cyan {
       width: 320px;
       height: 320px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, rgba(56, 189, 248, 0) 70%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.48) 0%, rgba(56, 189, 248, 0) 70%);
       bottom: -10%;
       left: -14%;
-      animation: driftCyan 19s ease-in-out infinite alternate;
+      animation: driftCyan 18s ease-in-out infinite alternate;
     }
 
-    .orb-indigo {
-      width: 380px;
-      height: 380px;
-      background: radial-gradient(circle, rgba(49, 46, 129, 0.65) 0%, rgba(30, 27, 75, 0) 72%);
-      top: 42%;
+    .orb-deep {
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.32) 0%, rgba(5, 7, 14, 0) 72%);
+      top: 46%;
       left: 50%;
       transform: translate(-50%, -50%);
-      animation: driftIndigo 22s ease-in-out infinite alternate;
+      animation: driftDeep 21s ease-in-out infinite alternate;
     }
 
     @keyframes driftGold {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(-36px, 42px) scale(1.12); }
+      100% { transform: translate(-34px, 38px) scale(1.12); }
     }
 
     @keyframes driftCyan {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(40px, -38px) scale(1.15); }
+      100% { transform: translate(38px, -36px) scale(1.14); }
     }
 
-    @keyframes driftIndigo {
+    @keyframes driftDeep {
       0% { transform: translate(-50%, -50%) scale(1); }
-      100% { transform: translate(-45%, -55%) scale(1.18); }
+      100% { transform: translate(-46%, -54%) scale(1.16); }
     }
 
-    /* Subtle Radial Tech Grid Overlay */
+    /* Subtle Radial Grid */
     .tech-grid {
       position: fixed;
       inset: 0;
       pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 38px 38px;
-      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 20%, transparent 100%);
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 18%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 18%, transparent 100%);
     }
 
-    /* Main Liquid Glass Card */
+    /* Authentic Liquid Glass Card */
     .liquid-glass {
       position: relative;
       background: linear-gradient(
         145deg,
         rgba(255, 255, 255, 0.075) 0%,
-        rgba(255, 255, 255, 0.025) 55%,
-        rgba(255, 255, 255, 0.04) 100%
+        rgba(15, 23, 42, 0.42) 55%,
+        rgba(255, 255, 255, 0.035) 100%
       );
-      backdrop-filter: blur(28px) saturate(170%);
-      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
       box-shadow:
-        0 30px 70px -15px rgba(0, 0, 0, 0.78),
-        inset 0 1px 1px rgba(255, 255, 255, 0.22),
+        0 30px 70px -15px rgba(0, 0, 0, 0.8),
+        inset 0 1px 1px rgba(255, 255, 255, 0.24),
         inset 0 -1px 1px rgba(255, 255, 255, 0.04);
       overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    /* Luminous 1px Specular Gradient Border */
+    /* Delicate Specular Gradient Border */
     .liquid-glass::before {
       content: '';
       position: absolute;
@@ -152,9 +157,9 @@
       background: linear-gradient(
         135deg,
         rgba(255, 255, 255, 0.42) 0%,
-        rgba(212, 175, 55, 0.24) 28%,
+        rgba(212, 175, 55, 0.28) 30%,
         rgba(255, 255, 255, 0.05) 60%,
-        rgba(56, 189, 248, 0.22) 100%
+        rgba(56, 189, 248, 0.28) 100%
       );
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
       -webkit-mask-composite: xor;
@@ -162,38 +167,38 @@
       pointer-events: none;
     }
 
-    /* Interactive Liquid Sheen Layer */
+    /* Interactive Specular Sheen */
     .glass-sheen {
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.4s ease;
       background: radial-gradient(
-        320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-        rgba(255, 255, 255, 0.09),
-        rgba(212, 175, 55, 0.04) 35%,
+        300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.1),
+        rgba(212, 175, 55, 0.05) 35%,
         transparent 70%
       );
     }
 
     .liquid-glass:hover .glass-sheen,
-    .liquid-glass.is-touching .glass-sheen {
+    .liquid-glass.is-active .glass-sheen {
       opacity: 1;
     }
 
-    /* Top Pill Badge */
+    /* Top Glass Pill */
     .glass-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.13);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    /* Coin Levitation & Orbital Ring */
+    /* Floating Coin Medallion */
     .coin-float {
-      animation: levitate 4.8s ease-in-out infinite;
+      animation: levitate 4.6s ease-in-out infinite;
       will-change: transform;
     }
 
@@ -204,19 +209,19 @@
 
     .orbital-ring {
       position: absolute;
-      inset: -11px;
+      inset: -10px;
       border-radius: 9999px;
       background: conic-gradient(
         from 0deg,
         transparent 0deg,
-        transparent 210deg,
-        rgba(246, 226, 156, 0.85) 280deg,
-        rgba(56, 189, 248, 0.65) 330deg,
+        transparent 200deg,
+        rgba(246, 226, 156, 0.88) 275deg,
+        rgba(56, 189, 248, 0.72) 330deg,
         transparent 360deg
       );
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 0.5px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 0.5px));
-      animation: spinOrbit 7.5s linear infinite;
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 0.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 1.6px), #000 calc(100% - 0.5px));
+      animation: spinOrbit 7s linear infinite;
       pointer-events: none;
     }
 
@@ -224,35 +229,19 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Tap Ripple Glow on Coin */
-    .coin-ripple {
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      border: 1.5px solid rgba(246, 226, 156, 0.8);
-      box-shadow: 0 0 28px rgba(212, 175, 55, 0.55);
-      pointer-events: none;
-      animation: rippleOut 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes rippleOut {
-      0% { transform: scale(0.95); opacity: 0.9; }
-      100% { transform: scale(1.48); opacity: 0; }
-    }
-
-    /* Metallic Gradient Title */
-    .metallic-text {
+    /* Metallic Branding Title */
+    .metallic-title {
       background: linear-gradient(180deg, #ffffff 0%, #f6e29c 55%, #c59b27 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.22));
+      filter: drop-shadow(0 4px 18px rgba(212, 175, 55, 0.24));
     }
 
-    /* Shimmer Line in Status Bar */
+    /* Minimalist Shimmer Bar */
     .shimmer-track {
       position: relative;
-      height: 2px;
+      height: 3px;
       width: 100%;
       background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
@@ -265,14 +254,15 @@
       left: -45%;
       width: 45%;
       height: 100%;
+      border-radius: 9999px;
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(56, 189, 248, 0.8) 35%,
+        rgba(56, 189, 248, 0.85) 35%,
         rgba(246, 226, 156, 0.95) 65%,
         transparent 100%
       );
-      animation: shimmerSlide 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      animation: shimmerSlide 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     @keyframes shimmerSlide {
@@ -280,89 +270,82 @@
       100% { left: 105%; }
     }
 
-    /* Soft Pulse Dot */
+    /* Pulsing Status Dot */
     .pulse-dot {
-      animation: softPulse 2.2s ease-in-out infinite;
+      animation: softPulse 2.1s ease-in-out infinite;
     }
 
     @keyframes softPulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
   </style>
 </head>
 
 <body class="relative flex items-center justify-center p-4 sm:p-6">
-  <!-- Background Ambient Liquid Orbs & Tech Grid -->
-  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+  <!-- Ambient Background Layer -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
     <div class="orb orb-gold"></div>
     <div class="orb orb-cyan"></div>
-    <div class="orb orb-indigo"></div>
+    <div class="orb orb-deep"></div>
     <div class="tech-grid"></div>
   </div>
 
-  <!-- Main Centered Wrapper -->
-  <main class="relative z-10 w-full max-w-[390px] flex flex-col items-center">
-    <!-- Liquid Glass Card -->
+  <!-- Main Centered Content -->
+  <main class="relative z-10 w-full max-w-[385px] flex flex-col items-center">
+    <!-- Liquid Glass Container -->
     <section
       id="glassCard"
       class="liquid-glass w-full rounded-[32px] px-6 py-8 sm:px-8 sm:py-9 flex flex-col items-center text-center"
     >
-      <!-- Interactive Sheen -->
+      <!-- Interactive Sheen Layer -->
       <div class="glass-sheen" aria-hidden="true"></div>
 
-      <!-- Top Pill Badge -->
-      <div
-        dir="ltr"
-        class="glass-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-7"
-      >
-        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8] pulse-dot"></span>
-        <span class="font-en text-[11px] font-medium tracking-[0.22em] text-slate-200/90 uppercase">
-          NEXT GENERATION • V3
+      <!-- Top Status Pill -->
+      <div class="glass-pill inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-7">
+        <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] pulse-dot"></span>
+        <span class="text-[11.5px] font-medium text-slate-200/95 tracking-wide">
+          <span dir="ltr" class="font-en tracking-[0.16em] uppercase">COMING SOON</span>
+          <span class="mx-1.5 text-amber-300/70">•</span>
+          <span>به زودی</span>
         </span>
       </div>
 
-      <!-- Centerpiece Floating Coin -->
+      <!-- Centerpiece Floating Circular Medallion -->
       <div class="relative mb-7 coin-float">
-        <!-- Soft Back Halo -->
+        <!-- Soft Golden-Cyan Halo Glow -->
         <div
-          class="absolute -inset-5 rounded-full bg-gradient-to-tr from-amber-500/25 via-yellow-300/15 to-sky-400/20 blur-2xl pointer-events-none"
+          class="absolute -inset-5 rounded-full bg-gradient-to-tr from-amber-400/30 via-yellow-300/15 to-sky-400/30 blur-2xl pointer-events-none"
+          aria-hidden="true"
         ></div>
 
-        <!-- Interactive Coin Button -->
-        <button
-          id="coinTrigger"
-          type="button"
-          aria-label="MahyarCoin 3"
-          class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-200 active:scale-95 focus:outline-none"
-        >
-          <!-- Rotating Thin Orbital Light Ring -->
+        <div class="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full flex items-center justify-center">
+          <!-- Rotating Orbital Light Ring -->
           <div class="orbital-ring" aria-hidden="true"></div>
 
-          <!-- Coin Frame -->
+          <!-- Medallion Metallic Rim -->
           <div
-            class="relative w-full h-full rounded-full p-[3px] bg-gradient-to-b from-amber-200/60 via-amber-500/30 to-sky-400/30 shadow-[0_14px_40px_rgba(0,0,0,0.65)] overflow-hidden"
+            class="relative w-full h-full rounded-full p-[3px] bg-gradient-to-b from-amber-200/70 via-amber-500/35 to-sky-400/35 shadow-[0_16px_42px_rgba(0,0,0,0.7)] overflow-hidden"
           >
             <div class="relative w-full h-full rounded-full bg-[#090d18] overflow-hidden flex items-center justify-center">
               <!--
-                ================================================================
-                محل قرارگیری تصویر سکه مهیارکوین ۳:
-                کافیست فایل عکس سکه را با نام دقیق «coin.png» در همین پوشه کنار
-                فایل index.html در گیت‌هاب آپلود کنید تا به صورت خودکار نمایش داده شود.
-                ================================================================
+                تصویر سکه مهیارکوین ۳ از مسیر نسبی ./mahyarcoin3.webp بارگذاری می‌شود.
+                در صورت عدم بارگذاری، نشان طلایی M3 به صورت خودکار جایگزین می‌شود.
               -->
               <img
                 id="coinImg"
-                src="coin.png"
+                src="./mahyarcoin3.webp"
                 alt="MahyarCoin 3"
-                class="w-full h-full object-cover rounded-full"
+                class="w-full h-full object-cover rounded-full block"
+                onload="document.getElementById('coinFallback').classList.add('hidden'); this.classList.remove('hidden');"
                 onerror="this.classList.add('hidden'); document.getElementById('coinFallback').classList.remove('hidden');"
               />
 
-              <!-- Luxury Built-in Metallic Fallback Emblem (shown only if coin.png is missing) -->
+              <!-- Clean Golden Fallback Emblem ("M3") -->
               <div
                 id="coinFallback"
-                class="hidden w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-[#2b2109] via-[#131726] to-[#080b14]"
+                class="hidden w-full h-full rounded-full flex items-center justify-center bg-gradient-to-br from-[#2a2009] via-[#111626] to-[#05070e]"
+                aria-hidden="true"
               >
                 <svg viewBox="0 0 160 160" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                   <defs>
@@ -372,13 +355,13 @@
                       <stop offset="100%" stop-color="#8a6614" />
                     </linearGradient>
                     <radialGradient id="innerGlow" cx="50%" cy="35%" r="65%">
-                      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.28" />
-                      <stop offset="100%" stop-color="#04060c" stop-opacity="0" />
+                      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.3" />
+                      <stop offset="100%" stop-color="#05070e" stop-opacity="0" />
                     </radialGradient>
                   </defs>
                   <circle cx="80" cy="80" r="76" fill="url(#innerGlow)" />
                   <circle cx="80" cy="80" r="68" fill="none" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.75" />
-                  <circle cx="80" cy="80" r="59" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="3 4" stroke-opacity="0.55" />
+                  <circle cx="80" cy="80" r="59" fill="none" stroke="url(#goldGrad)" stroke-width="0.9" stroke-dasharray="3 4" stroke-opacity="0.55" />
                   <text
                     x="80"
                     y="92"
@@ -395,143 +378,118 @@
               </div>
             </div>
           </div>
-
-          <!-- Ripple Container -->
-          <div id="rippleHost" class="absolute inset-0 pointer-events-none"></div>
-        </button>
+        </div>
       </div>
 
-      <!-- English Metallic Heading -->
+      <!-- Main Branding Title -->
       <h1
         dir="ltr"
-        class="font-en metallic-text text-[26px] sm:text-[28px] font-bold tracking-[0.2em] uppercase leading-tight mb-2.5"
+        class="font-en metallic-title text-[26px] sm:text-[28px] font-bold tracking-[0.2em] uppercase leading-tight mb-2.5"
       >
-        COMING SOON
+        MAHYARCOIN 3
       </h1>
 
-      <!-- Persian Main Title -->
-      <h2 class="text-[19px] sm:text-[21px] font-bold text-white/95 tracking-tight mb-2.5">
-        نسل جدید مهیارکوین در راه است
+      <!-- Persian Headline -->
+      <h2 class="text-[19px] sm:text-[20px] font-bold text-white/95 tracking-tight mb-3">
+        نسل جدید به زودی از راه می‌رسد
       </h2>
 
-      <!-- Minimal Persian Subtitle -->
-      <p class="text-[13.5px] sm:text-[14px] font-light text-slate-300/80 leading-relaxed max-w-[290px] mb-7">
-        در حال آماده‌سازی زیرساخت‌ها و تجربه‌ای کاملاً متفاوت.
+      <!-- Refined Persian Description -->
+      <p class="text-[13.5px] sm:text-[14px] font-light text-slate-300/80 leading-7 max-w-[305px] mb-8">
+        نسخه سوم مهیارکوین با ساختاری کاملاً متحول‌شده در حال آماده‌سازی است. به‌زودی در دسترس خواهد بود.
       </p>
 
-      <!-- Bottom Frosted Glass Status Bar -->
-      <div
-        class="w-full rounded-2xl bg-white/[0.04] border border-white/[0.09] px-4 py-3.5 flex flex-col gap-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]"
-      >
-        <div class="flex items-center justify-between text-[12px]">
-          <div class="flex items-center gap-2 text-slate-200/90 font-medium">
-            <span class="w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_10px_#f6e29c] pulse-dot"></span>
-            <span>در حال توسعه • به زودی</span>
-          </div>
-          <span dir="ltr" class="font-en text-[11px] tracking-[0.16em] text-sky-300/80 font-medium">
-            STATUS
-          </span>
-        </div>
-        <!-- Animated Shimmer Line -->
+      <!-- Minimalist Shimmer Bar & Caption -->
+      <div class="w-full flex flex-col items-center gap-3">
         <div class="shimmer-track">
           <div class="shimmer-bar"></div>
         </div>
+        <span
+          dir="ltr"
+          class="font-en text-[10.5px] font-medium tracking-[0.24em] text-slate-400/75 uppercase"
+        >
+          THE FUTURE IS LOADING...
+        </span>
       </div>
     </section>
-
-    <!-- Subtle Bottom Caption -->
-    <footer dir="ltr" class="mt-5 text-center">
-      <p class="font-en text-[10.5px] font-medium tracking-[0.26em] text-slate-400/55 uppercase">
-        MAHYARCOIN 3 • OFFICIAL MINI APP
-      </p>
-    </footer>
   </main>
 
   <script>
     (function () {
-      // 1. Safe Telegram WebApp Initialization
-      const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-
-      if (tg) {
-        try {
-          tg.ready();
-          tg.expand();
-          if (typeof tg.setHeaderColor === 'function') {
-            tg.setHeaderColor('#04060c');
-          }
-          if (typeof tg.setBackgroundColor === 'function') {
-            tg.setBackgroundColor('#04060c');
-          }
-        } catch (err) {
-          // Silently ignore if running outside Telegram or on older clients
-        }
+      // 1. Safe Telegram WebApp Initialization (Optional Chaining)
+      try {
+        const tg = window.Telegram?.WebApp;
+        tg?.ready?.();
+        tg?.expand?.();
+        tg?.setHeaderColor?.('#05070e');
+        tg?.setBackgroundColor?.('#05070e');
+      } catch (e) {
+        // Safely ignore outside Telegram environments
       }
 
-      // 2. Coin Tap Interaction (Liquid-Gold Ripple + Telegram Haptic)
-      const coinTrigger = document.getElementById('coinTrigger');
-      const rippleHost = document.getElementById('rippleHost');
-
-      function triggerCoinEffect() {
-        if (tg && tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === 'function') {
-          try {
-            tg.HapticFeedback.impactOccurred('light');
-          } catch (e) {}
-        }
-
-        const ripple = document.createElement('span');
-        ripple.className = 'coin-ripple';
-        rippleHost.appendChild(ripple);
-        setTimeout(() => {
-          ripple.remove();
-        }, 760);
+      // 2. Ensure Fallback Visibility if Image Already Failed Before Script Executed
+      const coinImg = document.getElementById('coinImg');
+      const coinFallback = document.getElementById('coinFallback');
+      if (coinImg && coinImg.complete && coinImg.naturalWidth === 0) {
+        coinImg.classList.add('hidden');
+        coinFallback?.classList.remove('hidden');
       }
 
-      if (coinTrigger) {
-        coinTrigger.addEventListener('click', triggerCoinEffect);
-      }
-
-      // 3. Subtle Interactive Liquid-Glass Sheen on Mouse & Touch Move
+      // 3. Subtle Interactive Liquid-Glass Sheen & Gentle 3D Tilt
       const glassCard = document.getElementById('glassCard');
+      if (!glassCard) return;
 
-      function updateSheen(clientX, clientY) {
-        if (!glassCard) return;
+      function applyInteractiveLight(clientX, clientY) {
         const rect = glassCard.getBoundingClientRect();
         const x = clientX - rect.left;
         const y = clientY - rect.top;
+
         glassCard.style.setProperty('--mouse-x', x + 'px');
         glassCard.style.setProperty('--mouse-y', y + 'px');
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -3.5;
+        const rotateY = ((x - centerX) / centerX) * 3.5;
+
+        glassCard.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
       }
 
-      if (glassCard) {
-        glassCard.addEventListener('mousemove', (e) => {
-          updateSheen(e.clientX, e.clientY);
-        });
-
-        glassCard.addEventListener(
-          'touchstart',
-          (e) => {
-            glassCard.classList.add('is-touching');
-            if (e.touches && e.touches[0]) {
-              updateSheen(e.touches[0].clientX, e.touches[0].clientY);
-            }
-          },
-          { passive: true }
-        );
-
-        glassCard.addEventListener(
-          'touchmove',
-          (e) => {
-            if (e.touches && e.touches[0]) {
-              updateSheen(e.touches[0].clientX, e.touches[0].clientY);
-            }
-          },
-          { passive: true }
-        );
-
-        glassCard.addEventListener('touchend', () => {
-          glassCard.classList.remove('is-touching');
-        });
+      function resetCard() {
+        glassCard.classList.remove('is-active');
+        glassCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
       }
+
+      glassCard.addEventListener('mousemove', (e) => {
+        glassCard.classList.add('is-active');
+        applyInteractiveLight(e.clientX, e.clientY);
+      });
+
+      glassCard.addEventListener('mouseleave', resetCard);
+
+      glassCard.addEventListener(
+        'touchstart',
+        (e) => {
+          glassCard.classList.add('is-active');
+          if (e.touches?.[0]) {
+            applyInteractiveLight(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+
+      glassCard.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches?.[0]) {
+            applyInteractiveLight(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        },
+        { passive: true }
+      );
+
+      glassCard.addEventListener('touchend', resetCard);
+      glassCard.addEventListener('touchcancel', resetCard);
     })();
   </script>
 </body>
